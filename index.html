@@ -6,12 +6,18 @@
     <meta name="description" content="Резюме Тертичний Максим — студент спеціальності «Кібербезпека та захист інформації»">
     <meta name="author" content="Тертичний Максим Дмитрович">
     <title>CV — Тертичний Максим</title>
+    <!-- external: основні стилі сторінки -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- internal: невелике правило прямо в документі -->
+    <style>
+        h2 { padding-bottom: 0.35rem; border-bottom: 2px solid var(--accent); }
+    </style>
 </head>
 <body>
     <header>
         <h1>Тертичний Максим Дмитрович</h1>
-        <p>Студент спеціальності «Кібербезпека та захист інформації»</p>
-        <address>
+        <p class="subtitle">Студент спеціальності «Кібербезпека та захист інформації»</p>
+        <address class="contacts">
             <ul>
                 <li>Email: <a href="mailto:mterticnyj@gmail.com">mterticnyj@gmail.com</a></li>
                 <li>Телефон: <a href="tel:+380989102991">+380989102991</a></li>
@@ -19,11 +25,11 @@
                 <li>Україна, Львів</li>
             </ul>
         </address>
-        <p>Вік: 19 років</p>
+        <p style="font-style: italic; opacity: 0.85;">Вік: 19 років</p>
     </header>
 
-    <main>
-        <section id="about">
+    <main class="layout">
+        <section id="about" class="card">
             <h2>Про себе</h2>
             <p>
                 Навчаюся в Національному університеті «Львівська політехніка» за спеціальністю
@@ -36,7 +42,7 @@
             </p>
         </section>
 
-        <section id="education">
+        <section id="education" class="card">
             <h2>Освіта</h2>
             <article>
                 <h3>Національний університет «Львівська політехніка»</h3>
@@ -45,7 +51,7 @@
             </article>
         </section>
 
-        <section id="skills">
+        <section id="skills" class="card">
             <h2>Технічні навички</h2>
             <ul>
                 <li>Робота з Linux/Unix/Windows системами</li>
@@ -73,7 +79,7 @@
             </ul>
         </section>
 
-        <section id="experience">
+        <section id="experience" class="card">
             <h2>Досвід роботи</h2>
             <article>
                 <h3>Фриланс: веброзробка (WordPress)</h3>
@@ -98,14 +104,14 @@
             </article>
         </section>
 
-        <section id="projects">
+        <section id="projects" class="card">
             <h2>Проєкти</h2>
-            <p>Буде додано пізніше.</p>
+            <p class="muted">Буде додано пізніше.</p>
         </section>
 
-        <section id="languages">
+        <section id="languages" class="card">
             <h2>Мови</h2>
-            <dl>
+            <dl class="lang-list">
                 <dt>Українська</dt>
                 <dd>Вільно</dd>
                 <dt>Англійська</dt>

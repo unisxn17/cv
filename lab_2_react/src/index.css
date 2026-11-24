@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* Власні токени дизайну (Tailwind v4) */
+@theme {
+  --color-ink: #0f2a3d;
+  --color-ink-light: #1d4e6b;
+  --color-accent: #14b8a6;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}

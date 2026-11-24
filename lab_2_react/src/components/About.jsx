@@ -1,11 +1,14 @@
+import Section from './Section';
+
 function About({ paragraphs }) {
   return (
-    <section id="about">
-      <h2>Про себе</h2>
-      {paragraphs.map((text) => (
-        <p key={text}>{text}</p>
-      ))}
-    </section>
+    <Section id="about" title="Про себе" className="md:col-span-3">
+      <div className="space-y-3 text-base leading-relaxed text-slate-700">
+        {paragraphs.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+      </div>
+    </Section>
   );
 }
 
