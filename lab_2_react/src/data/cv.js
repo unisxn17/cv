@@ -68,8 +68,6 @@ export const experience = [
   },
 ];
 
-export const projects = [];
-
 export const languages = [
   { name: 'Українська', level: 'Вільно' },
   { name: 'Англійська', level: 'B1' },

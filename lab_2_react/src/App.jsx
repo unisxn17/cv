@@ -3,7 +3,6 @@ import About from './components/About';
 import Education from './components/Education';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
-import Projects from './components/Projects';
 import Languages from './components/Languages';
 import Footer from './components/Footer';
 import {
@@ -13,7 +12,6 @@ import {
   skills,
   practice,
   experience,
-  projects,
   languages,
 } from './data/cv';
 
@@ -29,7 +27,6 @@ function App() {
         </div>
         <Skills skills={skills} practice={practice} />
         <Experience jobs={experience} />
-        <Projects items={projects} />
       </main>
       <Footer name={person.name} email={person.email} />
     </div>

@@ -70,7 +70,7 @@ a:focus-visible {
     border-radius: 2px;
 }
 
-li:last-child {
+.card li:last-child {
     margin-bottom: 0;
 }
 
@@ -138,9 +138,8 @@ header a:hover {
         "about      about"
         "education  skills"
         "languages  skills"
-        "experience experience"
-        "projects   projects";
-    grid-template-rows: auto auto 1fr auto auto;
+        "experience experience";
+    grid-template-rows: auto auto 1fr auto;
     align-items: start;
     gap: 1.5rem;
     max-width: 1000px;
@@ -154,7 +153,6 @@ header a:hover {
 #skills     { grid-area: skills; }
 #languages  { grid-area: languages; }
 #experience { grid-area: experience; }
-#projects   { grid-area: projects; }
 
 /* 7. Картка: явне керування блоковою моделлю */
 .card {
@@ -184,11 +182,6 @@ header a:hover {
 
 .card article + article {
     margin-top: 1rem;
-}
-
-.muted {
-    color: var(--muted);
-    font-style: italic;
 }
 
 /* Список мов (Flexbox) */
@@ -238,7 +231,6 @@ footer a {
             "education"
             "skills"
             "experience"
-            "projects"
             "languages";
         grid-template-rows: none;
         gap: 1rem;
