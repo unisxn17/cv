@@ -3,7 +3,7 @@ export const person = {
   title: 'Студент спеціальності «Кібербезпека та захист інформації»',
   age: 19,
   location: 'Україна, Львів',
-  email: 'mterticnyj@gmail.com',
+  email: 'maksym.tertychnyi.kb.2025@lpnu.ua',
   phone: '+380989102991',
   telegram: 'txllme',
 };
