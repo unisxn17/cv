@@ -1,50 +1,20 @@
-/* ==========================================================
-   CV — Тертичний Максим. Лабораторна робота №3 (CSS)
-   ========================================================== */
-
-/* 1. Змінні та скидання (box-sizing) */
-:root {
-    --bg: #f3f5f7;
-    --surface: #ffffff;
-    --text: #1c2530;
-    --muted: #5d6b78;
-    --primary: #0f2a3d;
-    --accent: #14b8a6;
-    --border: #dbe2e8;
-    --radius: 10px;
-}
-
-*,
-*::before,
-*::after {
+/* 1. Скидання: box-sizing для всіх елементів */
+* {
     box-sizing: border-box;
 }
 
-/* 2. Базові стилі (селектори тегів) */
+/* 2. Селектори тегів */
 body {
     margin: 0;
-    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    font-family: Arial, sans-serif;
     line-height: 1.6;
-    color: var(--text);
-    background: var(--bg);
+    color: #1c2530;
+    background: #f3f5f7;
 }
 
 h1, h2, h3 {
-    margin: 0 0 0.6rem;
-    line-height: 1.25;
-}
-
-h2 {
-    font-size: 1.35rem;
-    color: var(--primary);
-}
-
-h3 {
-    font-size: 1.05rem;
-}
-
-p {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.5rem;
+    color: #0f2a3d;
 }
 
 ul {
@@ -55,67 +25,35 @@ ul {
 a {
     color: #0d7f73;
     text-decoration: none;
-    transition: color 0.2s;
 }
 
 /* 3. Псевдокласи */
 a:hover {
-    color: var(--primary);
     text-decoration: underline;
 }
 
-a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 2px;
+a:focus {
+    outline: 2px solid #14b8a6;
 }
 
-.card li:last-child {
-    margin-bottom: 0;
+/* 4. Селектор атрибута: зовнішні посилання */
+a[target="_blank"] {
+    font-weight: bold;
 }
 
-/* 4. Селектори атрибутів */
-a[target="_blank"]::after {
-    content: " ↗";
-    font-size: 0.8em;
-}
-
-a[href^="mailto:"]::before { content: "✉ "; }
-a[href^="tel:"]::before    { content: "☎ "; }
-
-/* 5. Шапка (Flexbox) */
+/* 5. Шапка; список контактів — Flexbox */
 header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding: 2.5rem 1.5rem;
-    background: linear-gradient(135deg, var(--primary), #1d4e6b);
+    padding: 2rem 1.5rem;
+    background: #0f2a3d;
     color: #fff;
-    border-bottom: 4px solid var(--accent);
-}
-
-header > * {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
 }
 
 header h1 {
-    font-size: 2.3rem;
-    letter-spacing: 0.02em;
+    color: #fff;
 }
 
 header a {
     color: #a7f3eb;
-}
-
-header a:hover {
-    color: #fff;
-}
-
-.subtitle {
-    font-size: 1.1rem;
-    opacity: 0.9;
 }
 
 .contacts {
@@ -125,7 +63,7 @@ header a:hover {
 .contacts ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.75rem;
+    gap: 0.5rem 1.5rem;
     padding: 0;
     list-style: none;
 }
@@ -133,123 +71,46 @@ header a:hover {
 /* 6. Макет сторінки (CSS Grid) */
 .layout {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-areas:
-        "about      about"
-        "education  skills"
-        "languages  skills"
-        "experience experience";
-    grid-template-rows: auto auto 1fr auto;
-    align-items: start;
+    grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     max-width: 1000px;
-    margin: 2rem auto;
+    margin: 1.5rem auto;
     padding: 0 1rem;
 }
 
-/* Селектори ID: розміщення секцій в іменованих областях сітки */
-#about      { grid-area: about; }
-#education  { grid-area: education; }
-#skills     { grid-area: skills; }
-#languages  { grid-area: languages; }
-#experience { grid-area: experience; }
+/* Селектор ID: "Про себе" займає обидві колонки */
+#about {
+    grid-column: 1 / -1;
+}
 
-/* 7. Картка: явне керування блоковою моделлю */
+/* 7. Картка: блокова модель (margin, padding, border) */
 .card {
     margin: 0;
     padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: 0 1px 3px rgba(15, 42, 61, 0.06);
-    transition: box-shadow 0.2s, transform 0.2s;
-}
-
-.card:hover {
-    box-shadow: 0 8px 20px rgba(15, 42, 61, 0.12);
-    transform: translateY(-2px);
-}
-
-.card li {
-    margin-bottom: 0.35rem;
-}
-
-.card ul ul {
-    margin-top: 0.35rem;
-    color: var(--muted);
-}
-
-.card article + article {
-    margin-top: 1rem;
-}
-
-/* Список мов (Flexbox) */
-.lang-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin: 0;
-}
-
-.lang-list dt {
-    font-weight: 600;
-}
-
-.lang-list dd {
-    margin: 0 0 0.25rem;
-    padding: 0.1rem 0.6rem;
-    width: fit-content;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    font-size: 0.9rem;
-    color: #0d7f73;
+    border: 1px solid #dbe2e8;
+    border-radius: 10px;
+    background: #fff;
 }
 
 /* 8. Підвал */
 footer {
-    padding: 1.25rem 1rem;
+    padding: 1rem;
     text-align: center;
-    background: var(--primary);
-    color: #d5e3ec;
-}
-
-footer p {
-    margin: 0.2rem 0;
+    background: #0f2a3d;
+    color: #fff;
 }
 
 footer a {
     color: #a7f3eb;
 }
 
-/* 9. Адаптивність (медіазапит) */
+/* 9. Медіазапит: одна колонка на вузькому екрані */
 @media (max-width: 700px) {
     .layout {
         grid-template-columns: 1fr;
-        grid-template-areas:
-            "about"
-            "education"
-            "skills"
-            "experience"
-            "languages";
-        grid-template-rows: none;
-        gap: 1rem;
-        margin: 1rem auto;
-    }
-
-    header {
-        padding: 1.75rem 1rem;
-    }
-
-    header h1 {
-        font-size: 1.7rem;
     }
 
     .contacts ul {
         flex-direction: column;
-    }
-
-    .card {
-        padding: 1rem;
     }
 }
