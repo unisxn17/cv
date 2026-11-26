@@ -1,14 +1,21 @@
 import ExternalLink from './ExternalLink';
 
-function Header({ person }) {
+function Header({ person, theme, onToggleTheme }) {
   const contacts = [
     { icon: '✉', label: person.email, href: `mailto:${person.email}` },
     { icon: '☎', label: person.phone, href: `tel:${person.phone}` },
   ];
 
   return (
-    <header className="border-b-4 border-accent bg-gradient-to-br from-ink to-ink-light text-white shadow-lg">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center">
+    <header className="border-b-4 border-accent bg-gradient-to-br from-ink to-ink-light text-white shadow-lg dark:from-slate-950 dark:to-ink">
+      <div className="relative mx-auto flex max-w-5xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className="absolute right-6 top-4 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold ring-1 ring-white/30 transition hover:bg-accent hover:text-ink"
+        >
+          {theme === 'dark' ? '☀️ Денна тема' : '🌙 Нічна тема'}
+        </button>
         <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-accent bg-white/10 text-3xl font-extrabold tracking-widest">
           ТМ
         </div>

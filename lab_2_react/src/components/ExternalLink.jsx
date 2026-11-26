@@ -1,5 +1,5 @@
 const tones = {
-  light: 'text-teal-700 hover:text-ink',
+  light: 'text-teal-700 hover:text-ink dark:text-teal-300 dark:hover:text-white',
   dark: 'text-teal-200 hover:text-white',
 };
 

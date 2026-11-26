@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Темна тема вмикається класом .dark на <body> (Лаб. 4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Власні токени дизайну (Tailwind v4) */
 @theme {
   --color-ink: #0f2a3d;

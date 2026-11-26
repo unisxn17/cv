@@ -104,7 +104,119 @@ footer a {
     color: #a7f3eb;
 }
 
-/* 9. Медіазапит: одна колонка на вузькому екрані */
+/* 9. Лаб. 4: кнопки */
+button {
+    padding: 0.4rem 1rem;
+    border: 1px solid #14b8a6;
+    border-radius: 6px;
+    background: #14b8a6;
+    color: #0f2a3d;
+    font: inherit;
+    cursor: pointer;
+}
+
+#theme-toggle {
+    margin-top: 0.5rem;
+}
+
+/* 10. Лаб. 4: відгуки */
+#reviews {
+    grid-column: 1 / -1;
+}
+
+.review {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #dbe2e8;
+}
+
+.review p {
+    margin: 0.25rem 0 0;
+}
+
+/* 11. Лаб. 4: дані localStorage у футері */
+#storage-info {
+    max-width: 1000px;
+    margin: 1rem auto 0;
+    text-align: left;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 12. Лаб. 4: модальне вікно */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    width: 90%;
+    max-width: 420px;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.modal-box label {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.modal-box input,
+.modal-box textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.4rem;
+    border: 1px solid #dbe2e8;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* 13. Лаб. 4: нічна тема (клас dark на <body>) */
+body.dark {
+    color: #dbe5ee;
+    background: #0e1620;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3 {
+    color: #a7f3eb;
+}
+
+body.dark .card,
+body.dark .modal-box {
+    border-color: #2a3846;
+    background: #17222e;
+}
+
+body.dark header,
+body.dark footer {
+    background: #08121b;
+}
+
+body.dark a {
+    color: #5eead4;
+}
+
+body.dark .modal-box input,
+body.dark .modal-box textarea {
+    border-color: #2a3846;
+    background: #0e1620;
+    color: #dbe5ee;
+}
+
+/* 14. Медіазапит: одна колонка на вузькому екрані */
 @media (max-width: 700px) {
     .layout {
         grid-template-columns: 1fr;
