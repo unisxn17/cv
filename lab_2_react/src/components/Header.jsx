@@ -7,7 +7,7 @@ function Header({ person, theme, onToggleTheme }) {
   ];
 
   return (
-    <header className="border-b-4 border-accent bg-gradient-to-br from-ink to-ink-light text-white shadow-lg dark:from-slate-950 dark:to-ink">
+    <header className="border-b-4 border-accent bg-gradient-to-br from-teal-900 to-teal-700 text-white shadow-lg dark:from-slate-950 dark:to-ink">
       <div className="relative mx-auto flex max-w-5xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center">
         <button
           type="button"

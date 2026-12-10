@@ -44,7 +44,7 @@ a[target="_blank"] {
 /* 5. Шапка; список контактів — Flexbox */
 header {
     padding: 2rem 1.5rem;
-    background: #0f2a3d;
+    background: #134e4a; /* Лаб. 5: новий колір шапки */
     color: #fff;
 }
 
